@@ -1,5 +1,8 @@
+import { users } from "../../mocks/mocks.js";
+
 export const userResolver = {
     Query: {
-        hello: () => "Hello, World!"
+        hello: () => "Hello, World!",
+        getUsers: () => users
     }
 };
