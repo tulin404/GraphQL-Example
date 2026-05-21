@@ -1,6 +1,12 @@
 import { posts, users } from "../../mocks/mocks.js";
 
 export const userResolver = {
+    Post: {
+        author: (parent: any) => {
+            return users.find(user => user.id === parent.authorId);
+        }
+    },
+
     Query: {
         hello: () => "Hello, World!",
         getUsers: () => users,

@@ -12,6 +12,13 @@ type Post {
     author: User!
 }
 
+type Comment {
+    id: ID!
+    content: String!
+    author: User!
+    post: Post!
+}
+
 input CreateUserInput {
     username: String!
     email: String!
