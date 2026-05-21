@@ -5,6 +5,13 @@ type User {
     email: String!
 }
 
+type Post {
+    id: ID!
+    title: String!
+    content: String!
+    author: User!
+}
+
 input CreateUserInput {
     username: String!
     email: String!

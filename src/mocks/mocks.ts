@@ -1,4 +1,4 @@
-export const Users = [
+export const users = [
     {
         id: "1",
         username: "Túlio",

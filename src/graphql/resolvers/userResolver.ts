@@ -1,21 +1,23 @@
-import { Users } from "../../mocks/mocks.js";
+import { users } from "../../mocks/mocks.js";
 
 export const userResolver = {
     Query: {
         hello: () => "Hello, World!",
-        getUsers: () => Users,
+        getUsers: () => users,
         getUser: (_: any, args: {id: String}) => {
-            return Users.find(user => user.id === args.id)
+            return users.find(user => user.id === args.id)
         }
     },
 
     Mutation: {
         createUser: (_: any, args: { input: {username: string, email: string } }) => {
             const newUser = {
-                id: String(Users.length + 1),
+                id: String(users.length + 1),
                 username: args.input.username,
                 email: args.input.email
             };
+            users.push(newUser);
+            return newUser;
         }
     },
 };
