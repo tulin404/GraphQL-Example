@@ -1,4 +1,4 @@
-import { users } from "../../mocks/mocks.js";
+import { posts, users } from "../../mocks/mocks.js";
 
 export const userResolver = {
     Query: {
@@ -6,6 +6,9 @@ export const userResolver = {
         getUsers: () => users,
         getUser: (_: any, args: {id: String}) => {
             return users.find(user => user.id === args.id)
+        },
+        getPost: (_: any, args: {id: String}) => {
+            return posts.find(post => post.id === args.id);
         }
     },
 

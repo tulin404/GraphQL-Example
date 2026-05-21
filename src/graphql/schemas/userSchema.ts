@@ -21,6 +21,7 @@ type Query {
     hello: String!
     getUsers: [User!]!
     getUser(id: ID!): User
+    getPost(id: ID!): Post
 }
 
 type Mutation {
