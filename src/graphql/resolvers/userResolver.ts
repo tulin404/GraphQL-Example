@@ -1,9 +1,12 @@
-import { posts, users } from "../../mocks/mocks.js";
+import { comments, posts, users } from "../../mocks/mocks.js";
 
 export const userResolver = {
     Post: {
         author: (parent: any) => {
             return users.find(user => user.id === parent.authorId);
+        },
+        comments: (parent: any) => {
+            return comments.filter(comment => comment.postId === parent.id)
         }
     },
 

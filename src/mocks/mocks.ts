@@ -20,3 +20,12 @@ export const posts = [
         authorId: "1"
     }
 ]
+
+export const comments = [
+    {
+        id: "1",
+        content: "Comentário do user 1 no post 1",
+        authorId: "1",
+        postId: "1"
+    }
+];
